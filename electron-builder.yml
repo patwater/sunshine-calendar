@@ -1,0 +1,28 @@
+appId: xyz.pioneeringspirit.sunshinecalendar
+productName: Sunshine Calendar
+copyright: Copyright © 2026 Patrick Atwater
+directories:
+  output: release
+  buildResources: build
+files:
+  - dist/**/*
+  - package.json
+  - "!**/*.map"
+asar: true
+win:
+  icon: build/icon.png
+  target:
+    - target: nsis
+      arch: [x64]
+    - target: portable
+      arch: [x64]
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Sunshine Calendar
+  artifactName: "Sunshine-Calendar-Setup-${version}.${ext}"
+portable:
+  artifactName: "Sunshine-Calendar-${version}-portable.exe"
